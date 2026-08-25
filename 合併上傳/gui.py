@@ -16,7 +16,7 @@ from tkinter import messagebox, ttk
 
 from merge_upload import normalize_run_id
 
-REPOSITORY = "hub-google/audiobook-generator"
+REPOSITORY = "fafagoback/AudioBook"
 WORKFLOW = "merge-run-upload.yml"
 
 def find_gh() -> str:

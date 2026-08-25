@@ -406,7 +406,7 @@ def inherit_historical_artifacts(config, checkpoint, worker_id, exact_indices):
         return
     book_title = config.get("book_title", "")
     current_run_id = os.environ.get("GITHUB_RUN_ID", "")
-    repo = os.environ.get("GITHUB_REPOSITORY", "hub-google/audiobook-generator")
+    repo = os.environ.get("GITHUB_REPOSITORY", "fafagoback/AudioBook")
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
 
     logging.info("🔍 [Inherit] 正在為 Worker %s 搜尋同本小說（%s）的歷史 Run Artifacts...", worker_id, book_title)

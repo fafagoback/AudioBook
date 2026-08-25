@@ -1794,7 +1794,7 @@ def main():
     parser = argparse.ArgumentParser(description="YouTube API Fast Uploader & Playlist Builder")
     parser.add_argument("--run-id", help="GitHub Actions Run ID containing video worker artifacts")
     parser.add_argument("--input-dir", help="Local directory containing MP4 files")
-    parser.add_argument("--repo", default="hub-google/audiobook-generator", help="GitHub Repository")
+    parser.add_argument("--repo", default="fafagoback/AudioBook", help="GitHub Repository")
     parser.add_argument("--privacy", default="public", choices=["public", "unlisted", "private"], help="Privacy status")
     parser.add_argument("--state-file", default="upload_resume_state/state.json",
                         help="Durable state restored/saved by GitHub Actions")

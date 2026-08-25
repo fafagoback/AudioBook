@@ -282,25 +282,28 @@ class AudiobookGUIApp:
 
     def _github_settings(self):
         load_dotenv(ENV_PATH, override=True)
-        repo = os.getenv("GITHUB_REPO", "hub-google/audiobook-generator")
-        token = os.getenv("GITHUB_TOKEN", "")
+        repo = os.getenv("GITHUB_REPO", "fafagoback/AudioBook")
+        token = ""
+        # Prefer the active GitHub CLI account so a token copied from another
+        # project's .env cannot silently dispatch workflows to the wrong account.
+        gh_candidates = [
+            r"C:\Program Files\GitHub CLI\gh.exe",
+            shutil.which("gh"),
+            os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "GitHub CLI", "gh.exe"),
+        ]
+        for gh_path in gh_candidates:
+            if gh_path and os.path.exists(gh_path):
+                try:
+                    res = subprocess.run([gh_path, "auth", "token"], capture_output=True, text=True, timeout=5)
+                    if res.returncode == 0 and res.stdout.strip():
+                        token = res.stdout.strip()
+                        break
+                except Exception:
+                    pass
         if not token:
-            gh_candidates = [
-                r"C:\Program Files\GitHub CLI\gh.exe",
-                shutil.which("gh"),
-                os.path.join(os.environ.get("ProgramFiles", r"C:\Program Files"), "GitHub CLI", "gh.exe"),
-            ]
-            for gh_path in gh_candidates:
-                if gh_path and os.path.exists(gh_path):
-                    try:
-                        res = subprocess.run([gh_path, "auth", "token"], capture_output=True, text=True, timeout=5)
-                        if res.returncode == 0 and res.stdout.strip():
-                            token = res.stdout.strip()
-                            break
-                    except Exception:
-                        pass
+            token = os.getenv("GITHUB_TOKEN", "")
         if not token:
-            raise RuntimeError("本地 .env 中未找到 GITHUB_TOKEN，且未檢測到 GitHub CLI 登入")
+            raise RuntimeError("未檢測到 GitHub CLI 登入，且本地 .env 中沒有 GITHUB_TOKEN")
         return repo, token
 
     def _queue_store(self):

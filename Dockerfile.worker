@@ -1,6 +1,6 @@
 FROM python:3.11-slim-bookworm
 
-LABEL org.opencontainers.image.source="https://github.com/hub-google/audiobook-generator"
+LABEL org.opencontainers.image.source="https://github.com/fafagoback/AudioBook"
 LABEL org.opencontainers.image.description="Pinned runtime for the audiobook production pipeline"
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -34,5 +34,4 @@ RUN python -m pip install --upgrade pip \
     && fc-match :lang=zh \
     && gh --version
 
-WORKDIR /__w/audiobook-generator/audiobook-generator
-
+WORKDIR /__w/AudioBook/AudioBook
