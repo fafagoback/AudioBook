@@ -15,7 +15,7 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     container:
-      image: ghcr.io/hub-google/audiobook-worker@sha256:74856ba2efca08fd57c0d384f5b7477c0e74e4b6f2082894a5ac22f6f6bc7fe1
+      image: ghcr.io/fafagoback/audiobook-worker@sha256:d5eae8d6db6078cacea9610ed4f53f7f1c882f3274c0668e19524dd4500e729b
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.GITHUB_TOKEN }}
